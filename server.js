@@ -8,7 +8,12 @@ const { Game } = require("./game");
 const PORT = process.env.PORT || 3000;
 // You can change these three numbers on Render (Environment tab) without touching the code.
 const CFG = { turnSeconds: +process.env.TURN_SECONDS || 60, jsnSeconds: +process.env.JSN_SECONDS || 10, botDelay: +process.env.BOT_DELAY_MS || 900 };
-const MAX_PLAYERS = 4, AV_COUNT = 12;
+const MAX_PLAYERS = 6, AV_COUNT = 12;   // 2 to 6 players
+// Update popup settings (change them on Render > Environment, no code needed):
+//  MIN_VERSION    = oldest page version allowed to play online (forces an update)
+//  LATEST_VERSION = newest page version (shows a polite "update available" popup)
+//  MIN_APP_VERSION= oldest Play Store app allowed (needs STORE_URL to be set)
+const VERS = { min: +process.env.MIN_VERSION || 1, latest: +process.env.LATEST_VERSION || 1, minApp: +process.env.MIN_APP_VERSION || 0, store: process.env.STORE_URL || "" };
 const NAMES = ["SanadKeeper","ChainOfLight","IsnadMaster","RiwayahSeeker","TrueSanad","UnbrokenChain","MatnWalker","PureTransmission","MusnadVault"];
 const BOT_NAMES = ["IsnadMaster","MatnWalker","MusnadVault","TrueSanad","ChainOfLight","UnbrokenChain","RiwayahSeeker","PureTransmission","SanadKeeper"];
 const BOT_AVS = [7, 8, 11, 5, 1, 0, 2, 3, 4, 6, 9, 10];
@@ -24,7 +29,7 @@ const server = http.createServer((req, res) => {
   const url = (req.url || "/").split("?")[0];
   if (url === "/ping" || url === "/health") {
     res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" });
-    return res.end(JSON.stringify({ ok: true, rooms: rooms.size }));
+    return res.end(JSON.stringify(Object.assign({ ok: true, rooms: rooms.size }, VERS)));
   }
   let f = path.normalize(decodeURIComponent(url)).replace(/^(\.\.[\/\\])+/, "");
   if (f === "/" || f === "\\") f = "/index.html";
@@ -80,6 +85,7 @@ function removeFromRoom(room, p) {
 // ---------- web socket ----------
 const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 4096, verifyClient: info => !ALLOWED.length || ALLOWED.includes(info.origin) });
 wss.on("connection", ws => {
+  send(ws, Object.assign({ t: "version" }, VERS));
   ws.isAlive = true; ws.ctx = null; ws.hits = [];
   ws.on("pong", () => { ws.isAlive = true; });
   ws.on("message", async raw => {
@@ -110,6 +116,8 @@ wss.on("close", () => { clearInterval(hb); clearInterval(sweep); });
 async function handle(ws, m) {
   const c = ws.ctx;
   if (m.t === "ping") return send(ws, { t: "pong" });
+  const tooOld = (m.t === "create" || m.t === "join") && ((m.v | 0) < VERS.min || (VERS.minApp && (m.av2 | 0) && (m.av2 | 0) < VERS.minApp));
+  if (tooOld) { send(ws, { t: "error", msg: "Please update the game to play online." }); return send(ws, Object.assign({ t: "version" }, VERS)); }
   if (m.t === "create") {
     if (c) return;
     const room = { code: makeCode(), players: [], hostToken: null, settings: { bots: true, max: 4, pack: 0 }, game: null };

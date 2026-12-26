@@ -8,8 +8,8 @@ const SETS = [ALL, ALL2];
 const FACES = ["A","1","2","3","4","5","6"];
 const LET = { Green:"B8", Purple:"B10", Red:"B1", Blue:"B109", Yellow:"B13" };
 // name, how many are in the deck
-const ACT = { num:["Take any number",4], let:["Take any Hadith",3], full:["Take a complete set",2], skip:["Miss a go",3],
-  jsn:["Just say no",3], swap:["Switch numbers",3], rev:["Reverse",3], wrong:["Incorrect narrator",4], fix:["Remove incorrect narrator",3] };
+const ACT = { num:["Take any narrator",4], let:["Take any Hadith",3], full:["Take a complete set",2], skip:["Miss a go",3],
+  jsn:["Just say no",3], swap:["Switch narrators",3], rev:["Reverse",3], wrong:["Incorrect narrator",4], fix:["Remove incorrect narrator",3] };
 const NEED = 2, DRAW = 2, START = 5, PLACE = 3, MAXH = 5;
 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
