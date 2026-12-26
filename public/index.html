@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#c4121f">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>Hadith Chase</title>
-<meta name="claude:search" content="Hadith Chase is a colourful Hadith card-collecting game with bold comic-style lettering for 2 to 4 players against computer opponents, shown on a cosy wooden playroom table in front of bookshelves with cartoon avatar tiles, glossy 3D-style card backs and big chunky cards, and your cards fanned at the bottom. Draw 2 cards, then play up to 3: place set cards on your table or play action cards like Take any number, Take a complete set, Miss a go, Just say no and Switch numbers. The first player with 2 complete colour sets wins. Similar to UNO and Monopoly Deal.">
+<meta name="claude:search" content="Hadith Chase is a colourful Hadith card-collecting game with bold comic-style lettering for 2 to 4 players against computer opponents, shown on a cosy wooden playroom table in front of bookshelves with cartoon avatar tiles, glossy 3D-style card backs and big chunky cards, and your cards fanned at the bottom. Draw 2 cards, then play up to 3: place set cards on your table or play action cards like Take any narrator, Take a complete set, Miss a go, Just say no and Switch narrators. The first player with 2 complete colour sets wins. Similar to UNO and Monopoly Deal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&family=Cairo:wght@500;700&family=Outfit:wght@400;600;800&display=swap">
 <style>
@@ -481,6 +481,21 @@ body.ar .ddm{left:auto;right:0}
 .clockpill.warn{background:#c4121f}
 .jcount{margin-top:8px;font-weight:700;color:var(--mute)}
 body.ar #lb-players{text-align:right}
+
+.turnban{position:fixed;left:50%;top:38%;z-index:55;transform:translate(-50%,-50%);padding:10px 34px 14px;border-radius:22px;background:#ffd400;border:6px solid #111;box-shadow:0 8px 0 #111,0 16px 30px rgba(0,0,0,.4);font:400 clamp(34px,10vw,56px) "Luckiest Guy",Impact,sans-serif;color:#111;letter-spacing:2px;pointer-events:none;white-space:nowrap}
+.turnban[hidden]{display:none}
+.turnban.go{animation:turnpop 1.8s ease both}
+@keyframes turnpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}24%{transform:translate(-50%,-50%) scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+body.ar .turnban{font-family:Cairo,sans-serif;font-weight:700}
+.seat.topl{top:1.5%;left:33%;transform:translateX(-50%)}
+.seat.topr{top:1.5%;left:67%;transform:translateX(-50%)}
+#seats[data-n="6"] .seat.topl{left:21%}#seats[data-n="6"] .seat.topr{left:79%}
+#seats[data-n="5"] .seat,#seats[data-n="6"] .seat{flex-direction:column}
+#seats[data-n="5"] .seat.top .fanb,#seats[data-n="5"] .seat.topl .fanb,#seats[data-n="5"] .seat.topr .fanb,#seats[data-n="6"] .seat.top .fanb,#seats[data-n="6"] .seat.topl .fanb,#seats[data-n="6"] .seat.topr .fanb{display:none}
+#seats[data-n="5"] .nm,#seats[data-n="6"] .nm{font-size:12px;max-width:88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seats[data-n="5"] .av2,#seats[data-n="6"] .av2{width:52px;height:52px}
+#seats[data-n="5"] .seat.left,#seats[data-n="5"] .seat.right,#seats[data-n="6"] .seat.left,#seats[data-n="6"] .seat.right{top:34%}
+#upd p{margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -505,22 +520,24 @@ body.ar #lb-players{text-align:right}
 </div>
 <div class="hand" id="hand"></div>
 </div>
-<div class="over home on" id="home"><div class="rays"></div><div class="hbg" id="hbg"></div><button class="lang" id="langbtn">العربية</button><div class="hbox"><div class="hfan" id="hfan"></div><div class="logo nt" role="heading" aria-level="1" aria-label="Hadith Chase"><span class="l1"></span><span class="l2">CHASE</span></div><div class="hrow"><div class="dd"><div class="lbl">Your picture</div><button class="ddb" id="pbtn" aria-label="Your picture"><span class="ddav" id="pav"></span><span class="caret">▾</span></button><div class="ddm" id="pmenu" hidden></div></div><div class="dd"><div class="lbl">Your name</div><select class="ddb ddsel" id="hun" aria-label="Your name"></select></div></div><div class="lbl">Players</div><div class="chips2" id="hnpc"></div><div class="opps" id="opps"></div><div class="hbtns"><button class="go" id="hplay">▶︎ New game</button><button class="go" id="honline">🌐 Play online</button><div class="hbtn2"><button class="go" id="hcards">🃏 Card sets</button><button class="go" id="hhow">📖 How to play</button></div></div></div><select id="hnp" hidden><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+<div class="over home on" id="home"><div class="rays"></div><div class="hbg" id="hbg"></div><button class="lang" id="langbtn">العربية</button><div class="hbox"><div class="hfan" id="hfan"></div><div class="logo nt" role="heading" aria-level="1" aria-label="Hadith Chase"><span class="l1"></span><span class="l2">CHASE</span></div><div class="hrow"><div class="dd"><div class="lbl">Your picture</div><button class="ddb" id="pbtn" aria-label="Your picture"><span class="ddav" id="pav"></span><span class="caret">▾</span></button><div class="ddm" id="pmenu" hidden></div></div><div class="dd"><div class="lbl">Your name</div><select class="ddb ddsel" id="hun" aria-label="Your name"></select></div></div><div class="lbl">Players</div><div class="chips2" id="hnpc"></div><div class="opps" id="opps"></div><div class="hbtns"><button class="go" id="hplay">▶︎ New game</button><button class="go" id="honline">🌐 Play online</button><div class="hbtn2"><button class="go" id="hcards">🃏 Card sets</button><button class="go" id="hhow">📖 How to play</button></div></div></div><select id="hnp" hidden><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
 <div class="over lobby" id="lobby"><div class="box wide"><h2>Play online</h2><p class="lbstat" id="lb-status"></p>
 <div id="lb-start"><button class="go" id="lb-create">Create game</button><div class="lbl">Have a code?</div><div class="lbrow"><input id="lb-code" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="go" id="lb-join">Join</button></div></div>
 <div id="lb-room" hidden><div class="lbl">Room code</div><div class="code" id="lb-roomcode"></div><div class="lbrow"><button class="ghost" id="lb-copy">Copy code</button><button class="ghost" id="lb-share">Share</button></div>
 <ul id="lb-players"></ul>
-<div id="lb-host" hidden><label class="lbopt"><input type="checkbox" id="lb-bots" checked> <span>Fill empty seats with computers</span></label><label class="lbopt"><span>Players at the table</span> <select id="lb-max"><option>2</option><option>3</option><option selected>4</option></select></label><label class="lbopt"><span>Card pack</span> <select id="lb-pack"><option value="0">Starter pack</option><option value="1">Pack 2</option></select></label><button class="go" id="lb-go">Start</button></div>
+<div id="lb-host" hidden><label class="lbopt"><input type="checkbox" id="lb-bots" checked> <span>Fill empty seats with computers</span></label><label class="lbopt"><span>Players at the table</span> <select id="lb-max"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label class="lbopt"><span>Card pack</span> <select id="lb-pack"><option value="0">Starter pack</option><option value="1">Pack 2</option></select></label><button class="go" id="lb-go">Start</button></div>
 <p id="lb-wait" hidden>Waiting for the host to start the game…</p></div>
 <button class="ghost" id="lb-leave">Leave</button></div></div>
 <div class="clockpill" id="clock" hidden></div>
+<div class="turnban" id="turnban" hidden>Your turn</div>
+<div class="over" id="upd" style="z-index:60"><div class="box"><h2 id="upd-title">Update available</h2><p id="upd-text"></p><button class="go" id="upd-go">Update now</button> <button class="ghost" id="upd-later">Later</button></div></div>
 <div class="over" id="how"><div class="box wide"><h2>How to play</h2><div id="hbody"></div><button class="go" id="hx">Got it</button></div></div>
 <div class="over packs" id="packs"><div class="phead"><button class="ghost" id="pback">← Back</button><h2>Card sets</h2></div><button class="parr" id="pprev" aria-label="Previous pack" style="left:10px">‹</button><button class="parr" id="pnext" aria-label="Next pack" style="right:10px">›</button><div class="wheel" id="wheel"></div><div class="pdots" id="pdots"></div></div>
 <div class="over" id="info"><div class="box"><h2 id="it"></h2><p id="ip">Information coming soon.</p><button class="ghost" id="ix">Close</button></div></div>
 <div class="over" id="cards"><div class="box wide"><h2 id="ctitle">The cards</h2><p>Every card in the pack. Complete 2 Hadith to win.</p><div id="cbody"></div><button class="go" id="cplay">Play with this set</button> <button class="ghost" id="cx">Close</button></div></div>
 <div class="over" id="menu"><div class="box menu"><h2>Hadith Chase</h2>
 <div class="ctl"><label for="un">Username</label><select id="un"><option>SanadKeeper</option><option>ChainOfLight</option><option>IsnadMaster</option><option>RiwayahSeeker</option><option>TrueSanad</option><option>UnbrokenChain</option><option>MatnWalker</option><option>PureTransmission</option><option>MusnadVault</option></select></div>
-<div class="ctl"><label for="np">Players</label><select id="np"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><button class="ghost" id="new">New game</button></div>
+<div class="ctl"><label for="np">Players</label><select id="np"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><button class="ghost" id="new">New game</button></div>
 <details><summary>What the action cards do</summary><ul id="rules"></ul><p>Placing a set card or playing an action uses one of your 3 plays each turn.</p></details>
 <details><summary>Game log</summary><div class="fulllog" id="fulllog"></div></details>
 <button class="ghost" id="mh">Home</button> <button class="ghost" id="mv">Card sets</button> <button class="ghost" id="mhow">How to play</button> <button class="ghost" id="mlang">العربية</button> <button class="ghost" id="mc">Close</button></div></div>
@@ -530,14 +547,14 @@ body.ar #lb-players{text-align:right}
 <script>
 const ALL=[["Blue","--blue",3],["Red","--red",6],["Green","--green",4],["Yellow","--yellow",5],["Purple","--purple",5]];
 const FACES=["A","1","2","3","4","5","6"];
-const ACT={num:["Take any number",4,"#",210],let:["Take any Hadith",3,"H",150],full:["Take a complete set",2,"★",45],skip:["Miss a go",3,"\u23ED\uFE0E",20],jsn:["Just say no",3,"✕",350],swap:["Switch numbers",3,"⇄",270]};
+const ACT={num:["Take any narrator",4,"#",210],let:["Take any Hadith",3,"H",150],full:["Take a complete set",2,"★",45],skip:["Miss a go",3,"\u23ED\uFE0E",20],jsn:["Just say no",3,"✕",350],swap:["Switch narrators",3,"⇄",270]};
 ACT.rev=["Reverse",3,"\u21ba",190];ACT.wrong=["Incorrect narrator",4,"\u2716",0];ACT.fix=["Remove incorrect narrator",3,"\u232b",150];
 const NEED=2,DRAW=2,START=5,PLACE=3;
 let COLS=ALL.slice(),P,deck,discard=[],round,over,phase,plays,busy,fresh,lines,shown,moved,popIdx=-1,acting=-1,seen=new Set();
 const size=c=>COLS[c][2]+1;
 const DELAY=document.body?450:0,sleep=ms=>ms?new Promise(r=>setTimeout(r,ms)):Promise.resolve();
-const AVN=[["IsnadMaster","🦊","#ff7a2f"],["MatnWalker","🐙","#8b46d6"],["MusnadVault","🤖","#1fb8a8"]];
-const OPPN=()=>["IsnadMaster","MatnWalker","MusnadVault","TrueSanad"].filter(n=>n!==myName);
+const AVN=[["IsnadMaster","🦊","#ff7a2f"],["MatnWalker","🐙","#8b46d6"],["MusnadVault","🤖","#1fb8a8"],["ChainOfLight","🦉","#e0457b"],["UnbrokenChain","🐢","#3b82f6"]];
+const OPPN=()=>["IsnadMaster","MatnWalker","MusnadVault","TrueSanad","ChainOfLight","UnbrokenChain"].filter(n=>n!==myName);
 const $=id=>document.getElementById(id);
 const LET={Green:"B8",Purple:"B10",Red:"B1",Blue:"B109",Yellow:"B13"};
 const face=(c,f)=>f===0&&LET[COLS[c][0]]?"H":FACES[f];
@@ -643,8 +660,8 @@ function cardEl(x,tag){
   e._x=x;e._s=COLS;e.setAttribute("aria-label",nm(x));
   return e;
 }
-const SEATS={2:["top"],3:["left","right"],4:["left","top","right"]};
-const FLY={top:["0px","-240px"],left:["-300px","-70px"],right:["300px","-70px"],me:["0px","300px"]};
+const SEATS={2:["top"],3:["left","right"],4:["left","top","right"],5:["left","topl","topr","right"],6:["left","topl","top","topr","right"]};
+const FLY={top:["0px","-240px"],topl:["-110px","-240px"],topr:["110px","-240px"],left:["-300px","-70px"],right:["300px","-70px"],me:["0px","300px"]};
 const seatOf=i=>i===0?"me":SEATS[P.length][i-1];
 function showPlay(si,x){
   const l=$("lastp");l.innerHTML="";l.appendChild(cardEl(x));
@@ -659,7 +676,7 @@ function render(){
   $("mine").className="board"+(acting<0&&!over?" active":"");
   $("sinfo").textContent=count(me.table)+" of "+NEED+" sets complete"+(fullc(me.table).filter(Boolean).length>=NEED&&count(me.table)<NEED?" \u00b7 remove the incorrect narrator to win":"");
   $("rnd").textContent=(dir>0?"\u21bb":"\u21ba");
-  const seats=$("seats");seats.innerHTML="";
+  const seats=$("seats");seats.innerHTML="";seats.dataset.n=P.length;
   P.forEach((p,i)=>{
     if(i===0)return;
     const nb=Math.min(p.hand.length,10),d=document.createElement("div");
@@ -891,7 +908,7 @@ async function endTurn(){
   }while(again);
   acting=-1;
   
-  busy=false;phase="draw";render();
+  busy=false;phase="draw";render();showTurn();
 }
 const closePop=()=>{popIdx=-1;$("pop").classList.remove("on");};
 const ALL2=[["Orange","--orange",3],["Pink","--pink",5],["Teal","--teal",6],["Lime","--lime",3],["Brown","--brown",5]];
@@ -928,7 +945,7 @@ const AR={
 "Incorrect narrator":"راوٍ خاطئ","Remove incorrect narrator":"أزل الراوي الخاطئ","It's a draw":"تعادل","You win":"فزت!",
 "Cards dealt. Draw 2 to start.":"تم توزيع البطاقات. اسحب بطاقتين للبدء.","The deck ran out, so the played cards were reshuffled into a new deck.":"نفدت البطاقات فأُعيد خلط البطاقات الملعوبة.",
 "Your next go is skipped.":"تم تخطي دورك القادم.","nothing":"لا شيء","vs":"ضد","Hadith":"حديث","Bukhari":"البخاري","★ Complete":"★ مكتمل","✖ Incorrect narrator":"✖ راوٍ خاطئ","Letter A":"حرف A",
-"Choose one of your number cards to give.":"اختر إحدى بطاقات الرواة لديك لتعطيها.","Action cards":"بطاقات الإجراء","🌐 Play online":"🌐 العب أونلاين","Play online":"العب أونلاين","Create game":"إنشاء لعبة","Have a code?":"لديك رمز؟","Join":"انضم","Room code":"رمز الغرفة","Copy code":"نسخ الرمز","Share":"مشاركة","Start":"ابدأ","Leave":"مغادرة","Waiting for the host to start the game…":"بانتظار المضيف ليبدأ اللعبة…","Fill empty seats with computers":"املأ المقاعد الفارغة بلاعبين حاسوبيين","Players at the table":"عدد اللاعبين على الطاولة","Card pack":"حزمة البطاقات","Orange":"برتقالي","Pink":"وردي","Teal":"أخضر مزرق","Lime":"ليموني","Brown":"بني","Orange · Pink · Teal · Lime · Brown":"برتقالي · وردي · أخضر مزرق · ليموني · بني","Take any number":AN.num,"Take any Hadith":AN.let,"Take a complete set":AN.full,"Switch numbers":AN.swap,"Miss a go":AN.skip,"Reverse":AN.rev,"Just say no":AN.jsn
+"Choose one of your number cards to give.":"اختر إحدى بطاقات الرواة لديك لتعطيها.","Action cards":"بطاقات الإجراء","🌐 Play online":"🌐 العب أونلاين","Play online":"العب أونلاين","Create game":"إنشاء لعبة","Have a code?":"لديك رمز؟","Join":"انضم","Room code":"رمز الغرفة","Copy code":"نسخ الرمز","Share":"مشاركة","Start":"ابدأ","Leave":"مغادرة","Waiting for the host to start the game…":"بانتظار المضيف ليبدأ اللعبة…","Fill empty seats with computers":"املأ المقاعد الفارغة بلاعبين حاسوبيين","Players at the table":"عدد اللاعبين على الطاولة","Card pack":"حزمة البطاقات","Your turn":"دورك","Update needed":"التحديث مطلوب","Update available":"يوجد تحديث","Update now":"حدّث الآن","Later":"لاحقًا","Open Play Store":"افتح متجر Play","Hadith Chase has been updated. Please update to keep playing.":"تم تحديث اللعبة. يرجى التحديث لمتابعة اللعب.","A new version of Hadith Chase is ready. Update now to get the latest changes.":"يتوفر إصدار جديد من اللعبة. حدّث الآن لتحصل على آخر التغييرات.","A new version of the app is available. Please update it from the Play Store to keep playing online.":"يتوفر إصدار جديد من التطبيق. يرجى تحديثه من متجر Play لمتابعة اللعب أونلاين.","Please update the game to play online.":"يرجى تحديث اللعبة للعب أونلاين.","Orange":"برتقالي","Pink":"وردي","Teal":"أخضر مزرق","Lime":"ليموني","Brown":"بني","Orange · Pink · Teal · Lime · Brown":"برتقالي · وردي · أخضر مزرق · ليموني · بني","Take any narrator":AN.num,"Take any Hadith":AN.let,"Take a complete set":AN.full,"Switch narrators":AN.swap,"Miss a go":AN.skip,"Reverse":AN.rev,"Just say no":AN.jsn
 };
 const normS=s=>s.replace(/[\uFE0E\uFE0F]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
 const ARN={};Object.keys(AR).forEach(k=>{ARN[normS(k)]=AR[k];});
@@ -1031,7 +1048,7 @@ ICO("#0e7490",`<rect x="8" y="22" width="6" height="32" fill="#fef3c7"/><rect x=
 ];
 const AVN2=["Lantern","Arabic letters","Light","Chains","Stars","Moon","Book stand","Bookshelf","Compass","Calligraphy tools","Arabic manuscripts","Islamic landmarks"];
 let myAv=0;try{const a=+localStorage.getItem("sr-av");if(a>=0&&a<AVS.length)myAv=a;}catch(e){}
-const OPPAV=[7,8,11,5,1];
+const OPPAV=[7,8,11,5,1,0,2,3];
 function oppAv(i){if(ONL&&ONL.on&&P[i]&&P[i].av!==undefined)return AVS[P[i].av];const l=OPPAV.filter(k=>k!==myAv);return AVS[l[i-1]];}
 function cleanWrong(){P.forEach(pl=>{for(let k=pl.table.length-1;k>=0;k--){const y=pl.table[k];if(y.k==="wrong"&&!pl.table.some(z=>z.k==="set"&&z.c===y.c)){pl.table.splice(k,1);discard.push(y);say("The incorrect narrator on "+(pl===P[0]?"your":pl.name+"'s")+" "+hn(y.c)+" was discarded because that set is empty.");}}});}
 function nextP(i){return (i+dir+P.length)%P.length;}
@@ -1100,7 +1117,7 @@ function homeSync(){
   const n=+$("hnp").value-1;
   $("opps").innerHTML='<span class="av2" style="--a:'+AVS[myAv].bg+'">'+AVS[myAv].svg+'</span><b>vs</b>'+AVN.slice(0,n).map((a,k)=>'<span class="av2" style="--a:'+oppAv(k+1).bg+';--k:'+(k+1)+'">'+oppAv(k+1).svg+'</span>').join("");
 }
-[["2","1 opponent"],["3","2 opponents"],["4","3 opponents"]].forEach(([v,t])=>{const b=document.createElement("button");b.className="chip";b.dataset.v=v;b.textContent=t;b.onclick=()=>{$("hnp").value=v;homeSync();};$("hnpc").appendChild(b);});
+[["2","1 opponent"],["3","2 opponents"],["4","3 opponents"],["5","4 opponents"],["6","5 opponents"]].forEach(([v,t])=>{const b=document.createElement("button");b.className="chip";b.dataset.v=v;b.textContent=t;b.onclick=()=>{$("hnp").value=v;homeSync();};$("hnpc").appendChild(b);});
 AVS.forEach((a,i)=>{const b=document.createElement("button");b.className="avb";b.style.setProperty("--a",a.bg);b.innerHTML=a.svg;b.title=AVN2[i];b.setAttribute("aria-label","Picture: "+AVN2[i]);b.onclick=()=>{myAv=i;try{localStorage.setItem("sr-av",i);}catch(e){}homeSync();render();$("pmenu").hidden=true;};$("pmenu").appendChild(b);});
 function buildPacks(){
   const w=$("wheel");w.innerHTML="";$("pdots").innerHTML="";
@@ -1203,6 +1220,23 @@ $("draw").onclick=drawTurn;$("place").onclick=endTurn;$("new").onclick=()=>{$("m
 var ONL={on:false,ws:null,code:null,token:null,seat:-1,lobby:null,retries:0,ka:null,prevIds:null,autoEnded:false,over:false,deadline:0,clockT:null,pid:null,q:null};
 ONL.url=()=>(window.HC_SERVER||location.origin).replace(/^http/,"ws")+"/ws";
 ONL.send=m=>{if(ONL.ws&&ONL.ws.readyState===1)ONL.ws.send(JSON.stringify(m));};
+const APP_VERSION=1;   // <- raise this number when you publish a change players must get (see RENDER-SETUP.md)
+const APP_V_NATIVE=+new URLSearchParams(location.search).get("appv")||0;
+function showTurn(){const b=$("turnban");b.hidden=false;b.classList.remove("go");void b.offsetWidth;b.classList.add("go");try{navigator.vibrate&&navigator.vibrate(180);}catch(e){}clearTimeout(showTurn.t);showTurn.t=setTimeout(()=>{b.hidden=true;},1800);}
+function checkVersion(i){
+  if(!i||ONL.updShown)return;
+  const nativeOld=!!(APP_V_NATIVE&&i.minApp&&APP_V_NATIVE<i.minApp),hard=nativeOld||!!(i.min&&APP_VERSION<i.min),soft=!!(i.latest&&APP_VERSION<i.latest);
+  if(!hard&&!soft)return;
+  ONL.updShown=true;
+  $("upd-title").textContent=hard?"Update needed":"Update available";
+  $("upd-text").textContent=nativeOld?"A new version of the app is available. Please update it from the Play Store to keep playing online.":hard?"Hadith Chase has been updated. Please update to keep playing.":"A new version of Hadith Chase is ready. Update now to get the latest changes.";
+  $("upd-go").textContent=nativeOld?"Open Play Store":"Update now";
+  $("upd-go").onclick=()=>{if(nativeOld&&i.store)location.href=i.store;else location.reload();};
+  $("upd-later").hidden=hard;$("upd-later").onclick=()=>$("upd").classList.remove("on");
+  $("upd").classList.add("on");
+}
+function pingServer(){try{fetch((window.HC_SERVER||"")+"/ping",{cache:"no-store"}).then(r=>r.json()).then(checkVersion).catch(()=>{});}catch(e){}}
+pingServer();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CC=new Map(),card=c=>{if(!c)return c;let o=CC.get(c.id);if(!o){o={};CC.set(c.id,o);}Object.assign(o,c);return o;};
 function lbStatus(t){$("lb-status").textContent=t||"";}
@@ -1220,11 +1254,12 @@ ONL.connect=(then,n=0)=>{
     if(!opened&&n<14){setTimeout(()=>ONL.connect(then,n+1),5000);}else if(!opened)lbStatus(L("Couldn't connect. Please try again in a minute.","تعذّر الاتصال. حاول مجددًا بعد دقيقة."));
   };
 };
-ONL.keepAlive=()=>{clearInterval(ONL.ka);ONL.ka=setInterval(()=>{ONL.send({t:"ping"});try{fetch((window.HC_SERVER||"")+"/ping",{cache:"no-store",mode:"no-cors"}).catch(()=>{});}catch(e){}},240000);};
+ONL.keepAlive=()=>{clearInterval(ONL.ka);ONL.ka=setInterval(()=>{ONL.send({t:"ping"});pingServer();},240000);};
 ONL.reset=()=>{clearInterval(ONL.ka);ONL.code=null;ONL.token=null;try{sessionStorage.removeItem("hc-room");}catch(e){}$("clock").hidden=true;};
 ONL.leave=()=>{ONL.send({t:"leave"});const was=ONL.on;ONL.reset();if(ONL.ws){const w=ONL.ws;ONL.ws=null;try{w.close();}catch(e){}}ONL.on=false;$("un").disabled=false;$("lobby").classList.remove("on");if(was)newGame();};
 ONL.recv=m=>{
   switch(m.t){
+    case "version":checkVersion(m);break;
     case "joined":ONL.code=m.code;ONL.token=m.token;try{sessionStorage.setItem("hc-room",JSON.stringify({code:m.code,token:m.token}));}catch(e){}myName=m.name;if([...$("un").options].some(o=>o.value===m.name))$("un").value=m.name;ONL.keepAlive();break;
     case "lobby":ONL.lobby=m;if(ONL.on){ONL.on=false;ONL.over=false;ONL.prevIds=null;$("over").classList.remove("on");$("un").disabled=false;$("clock").hidden=true;}lobbyRender(m);break;
     case "state":applyOnline(m);break;
@@ -1244,7 +1279,7 @@ function lobbyRender(m){
   if(host){$("lb-bots").checked=m.settings.bots;$("lb-max").value=String(m.settings.max);$("lb-pack").value=String(m.settings.pack);$("lb-max").disabled=!m.settings.bots;
     const total=m.settings.bots?Math.max(m.players.length,m.settings.max):m.players.length;$("lb-go").disabled=total<2;}
 }
-function lbHello(){return{name:$("hun").value||myName,av:myAv};}
+function lbHello(){return{name:$("hun").value||myName,av:myAv,v:APP_VERSION,av2:APP_V_NATIVE};}
 $("honline").onclick=()=>{$("lobby").classList.add("on");if(!ONL.code){$("lb-start").hidden=false;$("lb-room").hidden=true;lbStatus("");}};
 $("lb-create").onclick=()=>ONL.connect(()=>ONL.send(Object.assign({t:"create"},lbHello())));
 $("lb-join").onclick=()=>{const c=$("lb-code").value.trim().toUpperCase();if(c.length<4){lbStatus(L("Type the 5-letter code.","اكتب الرمز المكوّن من 5 أحرف."));return;}ONL.connect(()=>ONL.send(Object.assign({t:"join",code:c},lbHello())));};
@@ -1261,7 +1296,8 @@ function updateClock(st){
   tick();ONL.clockT=setInterval(tick,500);
 }
 function applyOnline(st){
-  const first=!ONL.on;ONL.on=true;ONL.seat=st.you;
+  const first=!ONL.on;
+  if(first)ONL.wasMine=false;ONL.on=true;ONL.seat=st.you;
   if(first){lines=[];shown=new Set();seen=new Set();popIdx=-1;fresh=[];ONL.over=false;ONL.autoEnded=false;ONL.prevIds=null;["home","lobby","menu","cards","packs","how","over","dlg","pop"].forEach(id=>$(id).classList.remove("on"));$("un").disabled=true;}
   setN=st.setN;COLS=SETS[st.setN].slice();dir=st.dir;
   const n=st.players.length,order=Array.from({length:n},(_,k)=>(st.you+k)%n);
@@ -1273,6 +1309,8 @@ function applyOnline(st){
   render();
   st.ev.forEach(e=>{if(typeof e==="string")note(e);else if(e.show){const idx=order.indexOf(e.show.seat);if(idx>=0)showPlay(idx,card(e.show.card));}});
   updateClock(st);
+  if(mine&&!ONL.wasMine&&!st.over)showTurn();
+  ONL.wasMine=mine;
   if(st.over&&!ONL.over){ONL.over=true;const w=st.result.winner,meWin=w===st.you,nm0=st.players[w].name;finish(meWin?"You win":nm0+" wins",(meWin?"You completed ":nm0+" completed ")+st.result.names.join(" and ")+".",st.result.sets);return;}
   if(phase==="draw")ONL.autoEnded=false;
   if(mine&&phase==="place"&&plays===0&&!busy&&!ONL.autoEnded&&!over){ONL.autoEnded=true;setTimeout(onlineEnd,500);}
