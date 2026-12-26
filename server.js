@@ -24,7 +24,7 @@ const log = (...a) => console.log(new Date().toISOString(), ...a);
 
 // ---------- web page ----------
 const PUB = path.join(__dirname, "public");
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".mp3": "audio/mpeg" };
 const server = http.createServer((req, res) => {
   const url = (req.url || "/").split("?")[0];
   if (url === "/ping" || url === "/health") {
@@ -35,10 +35,20 @@ const server = http.createServer((req, res) => {
   if (f === "/" || f === "\\") f = "/index.html";
   const file = path.join(PUB, f);
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end("No"); }
-  fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("Not found"); }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": path.extname(file) === ".html" ? "no-cache" : "public, max-age=3600" });
-    res.end(data);
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("Not found"); }
+    const ext = path.extname(file), type = MIME[ext] || "application/octet-stream";
+    const cache = ext === ".html" ? "no-cache" : "public, max-age=3600";
+    const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (rg && (rg[1] || rg[2])) {   // the browser asked for just a piece of the file (audio does this)
+      let start = rg[1] ? parseInt(rg[1], 10) : Math.max(0, st.size - parseInt(rg[2], 10)), end = rg[1] && rg[2] ? parseInt(rg[2], 10) : st.size - 1;
+      end = Math.min(end, st.size - 1);
+      if (start > end || start >= st.size) { res.writeHead(416, { "Content-Range": "bytes */" + st.size }); return res.end(); }
+      res.writeHead(206, { "Content-Type": type, "Content-Range": `bytes ${start}-${end}/${st.size}`, "Content-Length": end - start + 1, "Accept-Ranges": "bytes", "Cache-Control": cache });
+      return fs.createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { "Content-Type": type, "Content-Length": st.size, "Accept-Ranges": "bytes", "Cache-Control": cache });
+    fs.createReadStream(file).pipe(res);
   });
 });
 
